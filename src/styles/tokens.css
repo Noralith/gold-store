@@ -1,0 +1,16 @@
+﻿:root {
+  --color-bg: #FFF9F4;
+  --color-primary: #B5947C;
+  --color-border: #E6D4C6;
+  --color-text: #000000;
+  --color-text-dark: #171717;
+  --color-white: #FFFFFF;
+
+  --color-button: #80614D;
+  --color-button-hover: #73533D;
+  --color-button-active: #73533D;
+  --color-button-disabled: #E6D4C6;
+  --color-focus: #73533D;
+  --radius-card: 8px;
+  --transition: 200ms ease;
+}

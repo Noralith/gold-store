@@ -1,12 +1,15 @@
-﻿import { Link } from 'react-router-dom'
+﻿import { Link, useLocation } from 'react-router-dom'
 import AppRoutes from './routes/AppRoutes.jsx'
+import DesignTokenPreview from './components/ui/DesignTokenPreview.jsx'
 
 export default function App() {
+  const { pathname } = useLocation()
+
   return (
     <div className="min-h-screen">
       <nav
         aria-label="ناوبری آزمایشی"
-        className="flex flex-wrap justify-center gap-6 border-b p-6 text-emerald-600"
+        className="flex flex-wrap justify-center gap-6 border-b border-[color:var(--color-border)] p-6 text-[color:var(--color-text-dark)]"
       >
         <Link to="/">خانه</Link>
         <Link to="/shop">فروشگاه</Link>
@@ -19,6 +22,8 @@ export default function App() {
 
       <main>
         <AppRoutes />
+
+        {pathname === '/' && <DesignTokenPreview />}
       </main>
     </div>
   )
