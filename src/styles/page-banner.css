@@ -1,0 +1,63 @@
+.page-banner {
+  position: relative;
+  min-height: 180px;
+  aspect-ratio: 1120 / 315;
+}
+.page-banner-background {
+  position: absolute;
+  inset-inline: 0;
+  top: 22.86%;
+  height: 63.5%;
+  min-height: 112px;
+  display: flex;
+  align-items: center;
+  background: var(--color-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.page-banner-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.page-banner-copy {
+  position: relative;
+  z-index: 1;
+  margin-inline-start: 6.25%;
+  color: var(--color-text-dark);
+}
+.page-banner-copy h1 {
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 700;
+  border-inline-start: 4px solid var(--color-text-dark);
+  padding: 8px 10px 8px 0;
+  line-height: 1.6;
+}
+.page-banner-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+.page-banner-breadcrumb a:hover { color: var(--color-button); text-decoration: underline; }
+.page-banner-illustration {
+  position: absolute;
+  top: 0;
+  left: 6.25%;
+  width: 28.57%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+@media (max-width: 639px) {
+  .page-banner { min-height: 165px; aspect-ratio: 2 / 1; }
+  .page-banner-background { top: 18%; height: 68%; }
+  .page-banner-copy { margin-inline-start: 5%; }
+  .page-banner-copy h1 { font-size: 24px; border-inline-start-width: 3px; }
+  .page-banner-breadcrumb { font-size: 11px; margin-top: 6px; gap: 5px; }
+  .page-banner-illustration { top: 5%; left: 4%; width: 35%; }
+}

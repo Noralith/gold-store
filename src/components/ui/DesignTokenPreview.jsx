@@ -1,4 +1,5 @@
 ﻿import { useState } from 'react'
+import Button from './Button.jsx'
 
 const colors = [
   { title: 'پس‌زمینه اصلی', token: '--color-bg' },
@@ -8,20 +9,6 @@ const colors = [
   { title: 'متن تیره', token: '--color-text-dark' },
   { title: 'سفید', token: '--color-white' },
 ]
-
-const buttonClass = `
-  rounded-[var(--radius-card)]
-  px-6 py-3
-  bg-[color:var(--color-button)]
-  text-[color:var(--color-white)]
-  enabled:hover:bg-[color:var(--color-button-hover)]
-  enabled:active:bg-[color:var(--color-button-active)]
-  disabled:bg-[color:var(--color-button-disabled)]
-  disabled:text-[color:var(--color-text-dark)]
-  enabled:cursor-pointer disabled:cursor-not-allowed
-  [transition:background-color_var(--transition)]
-  motion-reduce:transition-none
-`
 
 export default function DesignTokenPreview() {
   const [clicks, setClicks] = useState(0)
@@ -52,17 +39,17 @@ export default function DesignTokenPreview() {
       </div>
 
       <div className="flex flex-wrap gap-4">
-        <button
-          type="button"
-          className={buttonClass}
-          onClick={() => setClicks((value) => value + 1)}
-        >
-          دکمه آزمایشی
-        </button>
+        <Button onClick={() => setClicks((value) => value + 1)}>
+          دکمه فعال
+        </Button>
 
-        <button type="button" className={buttonClass} disabled>
+        <Button disabled>
           دکمه غیرفعال
-        </button>
+        </Button>
+
+        <Button isLoading>
+          دکمه در حال بارگذاری
+        </Button>
       </div>
 
       <p aria-live="polite">

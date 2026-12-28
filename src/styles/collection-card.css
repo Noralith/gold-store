@@ -1,0 +1,125 @@
+﻿/*
+ * Source Figma geometry:
+ * outer frame 265 x 391; photo 245 x 371 inset by 10 px.
+ * white overlay gradient starts 94.5 px before the bottom of the photo,
+ * ends at 50% white opacity. Title optical center approx. 84.4% of frame.
+ * All eight collections use the same normalized percentages.
+ */
+.collection-card {
+  --collection-photo-inset-x: 3.773585%;
+  --collection-photo-inset-y: 2.557545%;
+  --collection-fade-start: 74.5283%;
+  --collection-fade-opacity: 0.5;
+  --collection-title-center: 84.4%;
+
+  position: relative;
+  display: block;
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 265 / 391;
+  border-radius: 9999px;
+  container-type: inline-size;
+}
+.collection-card-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.collection-card-overlay {
+  position: absolute;
+  inset: var(--collection-photo-inset-y) var(--collection-photo-inset-x);
+  border-radius: 9999px;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* The fade is clipped to the inner photo, never covering the outer border. */
+.collection-card-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    to bottom,
+    transparent var(--collection-fade-start),
+    rgb(255 255 255 / var(--collection-fade-opacity)) 100%
+  );
+}
+/* A gentle masked blur recreates the lower Figma treatment without blurring
+   the title or the un-faded upper photo. Gradient alone remains as fallback. */
+@supports (backdrop-filter: blur(5px)) or (-webkit-backdrop-filter: blur(5px)) {
+  .collection-card-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    -webkit-mask-image: linear-gradient(to bottom, transparent var(--collection-fade-start), #000 100%);
+    mask-image: linear-gradient(to bottom, transparent var(--collection-fade-start), #000 100%);
+  }
+}
+.collection-card-title {
+  position: absolute;
+  inset-inline: 9%;
+  top: var(--collection-title-center);
+  transform: translateY(-50%);
+  display: block;
+  text-align: center;
+  font-size: 15px;
+  font-size: clamp(11px, 7.55cqi, 20px);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-text);
+  pointer-events: none;
+}
+
+/* Shared collection card hover effect */
+
+.collection-card::after {
+  content: '';
+  position: absolute;
+  inset: var(--collection-photo-inset-y)
+         var(--collection-photo-inset-x);
+  border-radius: 9999px;
+  background-color: rgb(23 23 23 / 62%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity var(--transition);
+}
+
+.collection-card-title {
+  z-index: 2;
+  transition: color var(--transition), transform var(--transition);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .collection-card:hover::after {
+    opacity: 1;
+  }
+
+  .collection-card:hover .collection-card-title {
+    color: var(--color-white); transform: translateY(-50%) scale(1.08);
+    text-decoration: none;
+  }
+}
+
+.collection-card:focus-visible::after {
+  opacity: 1;
+}
+
+.collection-card:focus-visible .collection-card-title {
+  color: var(--color-white); transform: translateY(-50%) scale(1.08);
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collection-card::after,
+  .collection-card-title {
+    transition: none;
+  }
+}
+
+
+

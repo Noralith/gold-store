@@ -1,0 +1,35 @@
+/* Brand review reactions: standalone vector artwork, not platform emoji. */
+.brand-reaction {
+  display:block;
+  flex-shrink:0;
+  max-width:100%;
+  color:var(--color-button);
+  overflow:visible;
+}
+.brand-reaction-face {
+  fill:var(--color-bg);
+  stroke:var(--color-primary);
+  stroke-width:1.55;
+}
+.brand-reaction-eye { fill:currentColor; stroke:none; }
+.brand-reaction-tear { fill:var(--color-border); }
+.brand-reaction-mouth { fill:var(--color-border); }
+.pd-reactions button .brand-reaction {
+  transition:transform var(--transition,200ms ease);
+}
+.pd-reactions button[aria-pressed=true] .brand-reaction-face {
+  fill:var(--color-white);
+  stroke:var(--color-button);
+}
+@media (hover:hover) {
+  .pd-reactions button:hover .brand-reaction {
+    transform:scale(1.08);
+  }
+  .pd-reactions button:hover {
+    border-color:var(--color-primary);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .pd-reactions button .brand-reaction { transition:none; }
+  .pd-reactions button:hover .brand-reaction { transform:none; }
+}

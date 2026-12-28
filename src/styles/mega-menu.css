@@ -1,0 +1,143 @@
+/* A responsive implementation of the supplied 1145 x 522 Figma frame.
+   All colours use the existing design tokens. */
+.mega-desktop-popup {
+  position: absolute;
+  top: 100%;
+  right: 50%;
+  z-index: 50;
+  width: min(1145px, calc(100vw - 24px));
+  transform: translateX(50%);
+  padding-top: 4px;
+}
+.mega-menu {
+  display: grid;
+  grid-template-columns: 182px minmax(0, 1fr);
+  gap: 20px;
+  padding: 20px 20px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-white);
+  color: var(--color-text);
+  text-align: start;
+}
+.mega-sidebar {
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-bg);
+}
+.mega-tab {
+  position: relative;
+  min-height: 34px;
+  padding: 5px 8px;
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+.mega-tab:hover,
+.mega-tab-active {
+  background: var(--color-border);
+}
+.mega-tab-active::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: -32px;
+  top: 50%;
+  width: 32px;
+  height: 3px;
+  transform: translateY(-50%);
+  background: var(--color-border);
+}
+.mega-content {
+  height: min(486px, max(120px, calc(100dvh - 175px)));
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-bg);
+  padding: 20px 17px;
+  scrollbar-color: var(--color-border) transparent;
+  scrollbar-width: thin;
+}
+.mega-content::-webkit-scrollbar { width: 7px; }
+.mega-content::-webkit-scrollbar-thumb {
+  border-radius: 6px;
+  background: var(--color-border);
+}
+.mega-columns {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: start;
+}
+.mega-column {
+  min-width: 0;
+  border-inline-start: 1px solid var(--color-border);
+  padding-inline: 5px 5px;
+}
+.mega-category-link {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  padding-block: 4px;
+  font-size: 13px;
+  line-height: 23px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.mega-category-link:hover {
+  color: var(--color-button);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mega-dot {
+  align-self: center;
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border-radius: 50%;
+  background: var(--color-border);
+}
+.mega-heading {
+  font-weight: 700;
+}
+.mega-view-all {
+  color: var(--color-primary);
+  font-weight: 700;
+  white-space: normal;
+}
+.mega-extra {
+  margin-top: 12px;
+}
+@media (min-width: 1051px) {
+  .mega-column:first-child { min-height: 444px; }
+}
+@media (min-width: 768px) and (max-width: 1050px) {
+  .mega-menu { grid-template-columns: 145px minmax(0, 1fr); gap: 12px; padding: 14px; }
+  .mega-tab-active::after { display: none; }
+  .mega-columns { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 0; }
+}
+@media (max-width: 767px) {
+  .mega-menu { display: flex; flex-direction: column; padding: 10px; gap: 10px; }
+  .mega-sidebar {
+    align-self: stretch;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px;
+  }
+  .mega-tab { min-height: 33px; font-size: 12px; padding: 4px 8px; }
+  .mega-tab-active::after { display: none; }
+  .mega-content { height: auto; max-height: 58dvh; padding: 12px 8px; }
+  .mega-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 0; }
+  .mega-category-link { font-size: 12px; line-height: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mega-tab { transition: none; }
+}
