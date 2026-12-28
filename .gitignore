@@ -10,3 +10,7 @@ __pycache__/
 Thumbs.db
 
 dist/
+
+# Temporary project audit files
+BATCH01_AUDIT.txt
+PROJECT_DUMP.txt
