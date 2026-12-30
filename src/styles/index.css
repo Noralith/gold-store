@@ -8,6 +8,12 @@ body {
   color: var(--color-text);
 }
 
+/* Older WebKit can skip painting static RTL content inside overflow-x-clip. */
+.gold-motion-root > main,
+.gold-motion-root > footer {
+  position: relative;
+}
+
 :focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
