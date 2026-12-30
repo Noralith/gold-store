@@ -1,4 +1,4 @@
-const image = name => `/assets/images/figma-home/${name}.svg`
+const image = name => `${import.meta.env.BASE_URL}assets/images/figma-home/${name}.svg`
 
 export const benefits = [
   { icon: 'receipt', title: 'فاکتور رسمی' },

@@ -106,7 +106,7 @@ export default function Header({ onOpenCart, onScrollHome, cartCount = 0, signed
             <button ref={menuButtonRef} type="button" aria-label="منوی موبایل" aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => { setMenuOpen(v => !v); setCategoriesOpen(false) }} className="p-2 md:hidden">
               <Icon name={menuOpen ? 'close' : 'menu'} />
             </button>
-            <Link to="/" onClick={handleHomeClick} className="block shrink-0"><img src="/assets/images/figma-home/logo.svg" alt="Jewelry" width="134" height="45" className="h-auto w-24 sm:w-[130px]"/></Link>
+            <Link to="/" onClick={handleHomeClick} className="block shrink-0"><img src={`${import.meta.env.BASE_URL}assets/images/figma-home/logo.svg`} alt="Jewelry" width="134" height="45" className="h-auto w-24 sm:w-[130px]"/></Link>
           </div>
           <div className="flex items-center gap-1 sm:gap-3">
             <Link to="/cart" onClick={event => {

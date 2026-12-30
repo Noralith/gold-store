@@ -1,6 +1,6 @@
-const root = '/assets/images/figma-blog'
+const root = `${import.meta.env.BASE_URL}assets/images/figma-blog`
 export const blogImages = {
-  archiveBackground: '/assets/images/figma-contact/banner-background.svg',
+  archiveBackground: `${import.meta.env.BASE_URL}assets/images/figma-contact/banner-background.svg`,
   archiveJewelry: root + '/archive-jewelry.svg',
   detailBackground: root + '/detail-background.svg',
   detailJewelry: root + '/detail-jewelry.svg',

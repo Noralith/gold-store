@@ -1,4 +1,4 @@
-const img = name => `/assets/images/figma-size-guide/${name}.jpg`
+const img = name => `${import.meta.env.BASE_URL}assets/images/figma-size-guide/${name}.jpg`
 const fa = n => new Intl.NumberFormat('fa-IR', { useGrouping: false }).format(n)
 const range = (a,b,unit = 'cm') => `${fa(a)} تا ${fa(b)} ${unit}`
 const length = (n,unit = 'cm') => `${fa(n)} ${unit}`

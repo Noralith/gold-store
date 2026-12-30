@@ -1,6 +1,6 @@
 import { contactHref } from '../services/contactLinks.js'
 
-const root = '/assets/images/figma-contact'
+const root = `${import.meta.env.BASE_URL}assets/images/figma-contact`
 export const contactImages = {
   banner: root + '/banner-background.svg',
   jewelry: root + '/banner-jewelry.svg',

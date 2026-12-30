@@ -1,6 +1,6 @@
 import { catalog } from './shopCatalog.js'
 
-const img = name => `/assets/images/figma-product/${name}.jpg`
+const img = name => `${import.meta.env.BASE_URL}assets/images/figma-product/${name}.jpg`
 const sized = {
   ring: ['ring', Array.from({ length: 22 }, (_, i) => String(i + 49))],
   bracelet: ['bracelet', ['S', 'M', 'L', 'XL']],

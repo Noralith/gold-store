@@ -1,7 +1,7 @@
 import { products as homeProducts, categories as homeCategories } from './home.js'
 import { megaMenuTabs } from './megaMenu.js'
 
-const asset = name => `/assets/images/figma-shop/${name}.svg`
+const asset = name => `${import.meta.env.BASE_URL}assets/images/figma-shop/${name}.svg`
 export const shopImages = {
   banner: asset('banner-background'),
   illustration: asset('banner-jewelry'),
@@ -62,8 +62,8 @@ const photoFor = {
   earrings: asset('earrings'),
   bracelet: asset('bracelet'),
   ring: asset('ring'),
-  necklace: '/assets/images/figma-home/discount-necklace.svg',
-  'necklace-set': '/assets/images/figma-home/category-necklace-set.svg',
+  necklace: `${import.meta.env.BASE_URL}assets/images/figma-home/discount-necklace.svg`,
+  'necklace-set': `${import.meta.env.BASE_URL}assets/images/figma-home/category-necklace-set.svg`,
 }
 const priceSamples = [4600000, 7800000, 12800000, 18500000, 32500000, 49000000, 72000000, 105000000, 132000000]
 let nextIndex = 0

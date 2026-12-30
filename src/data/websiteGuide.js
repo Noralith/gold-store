@@ -1,4 +1,4 @@
-const root = '/assets/images/figma-website-guide'
+const root = `${import.meta.env.BASE_URL}assets/images/figma-website-guide`
 export const guideAssets = {
   cover: root + '/video-cover.svg',
   // Set a real locally hosted tutorial video URL when the recording is supplied.

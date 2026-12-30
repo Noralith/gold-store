@@ -2,9 +2,10 @@
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  base: mode === 'production' ? '/gold-store/' : '/',
   plugins: [
     react(),
     tailwindcss(),
   ],
-})
+}))

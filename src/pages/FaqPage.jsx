@@ -19,8 +19,8 @@ export default function FaqPage() {
     <div className="faq-page">
       <PageBanner
         title="سؤالات متداول"
-        background="/assets/images/figma-contact/banner-background.svg"
-        illustration="/assets/images/figma-faq/banner-jewelry.svg"
+        background={`${import.meta.env.BASE_URL}assets/images/figma-contact/banner-background.svg`}
+        illustration={`${import.meta.env.BASE_URL}assets/images/figma-faq/banner-jewelry.svg`}
       />
       <Container className="faq-main">
         <div className="faq-layout">

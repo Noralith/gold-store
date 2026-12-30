@@ -1,6 +1,6 @@
 import { DEMO_PROFILE_ID } from '../services/profilePhoto.js'
 
-const asset = name => `/assets/images/figma-about/${name}.svg`
+const asset = name => `${import.meta.env.BASE_URL}assets/images/figma-about/${name}.svg`
 
 export const aboutImages = {
   banner: asset('banner-background'),

@@ -17,8 +17,8 @@ export default function Hero() {
             <ActionLink to="/shop" className="mt-7 lg:mt-12 px-6 py-3">ورود به فروشگاه</ActionLink>
           </div>
           <div dir="ltr" className="grid grid-cols-2 items-start">
-            <img src="/assets/images/figma-home/hero-left.svg" alt="ترکیب زیورآلات طلایی" width="320" height="380" className="block h-auto w-full"/>
-            <img src="/assets/images/figma-home/hero-right.svg" alt="گردنبند طلا در ترکیب‌بندی هنری" width="320" height="380" className="-ml-[3%] mt-[59%] block h-auto w-full"/>
+            <img src={`${import.meta.env.BASE_URL}assets/images/figma-home/hero-left.svg`} alt="ترکیب زیورآلات طلایی" width="320" height="380" className="block h-auto w-full"/>
+            <img src={`${import.meta.env.BASE_URL}assets/images/figma-home/hero-right.svg`} alt="گردنبند طلا در ترکیب‌بندی هنری" width="320" height="380" className="-ml-[3%] mt-[59%] block h-auto w-full"/>
           </div>
         </div>
       </Container>

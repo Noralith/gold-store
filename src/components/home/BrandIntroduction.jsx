@@ -8,8 +8,8 @@ export default function BrandIntroduction() {
       <Container>
         <div className="grid items-center gap-7 md:grid-cols-[minmax(0,42fr)_minmax(0,68fr)]">
           <div className="relative mx-auto w-full max-w-[418px]" style={{aspectRatio: '418 / 445'}}>
-            <img src="/assets/images/figma-home/about-back.svg" alt="جزئیات زیورآلات" loading="lazy" className="absolute top-0 right-0 block h-auto w-[59.6%]"/>
-            <img src="/assets/images/figma-home/about-front.svg" alt="زیورآلات در استایل روزانه" loading="lazy" className="absolute bottom-0 left-0 block h-auto w-[59%]"/>
+            <img src={`${import.meta.env.BASE_URL}assets/images/figma-home/about-back.svg`} alt="جزئیات زیورآلات" loading="lazy" className="absolute top-0 right-0 block h-auto w-[59.6%]"/>
+            <img src={`${import.meta.env.BASE_URL}assets/images/figma-home/about-front.svg`} alt="زیورآلات در استایل روزانه" loading="lazy" className="absolute bottom-0 left-0 block h-auto w-[59%]"/>
           </div>
           <div className="text-right">
             <SectionHeading title="چرا گالری طلای ما" href={null}/>

@@ -34,7 +34,7 @@ export default function Footer() {
       <Container>
         <div className="gold-footer-grid">
           <div className="gold-footer-section">
-            <Link to="/" className="gold-footer-logo"><img src="/assets/images/figma-home/logo.svg" alt="Jewelry" width="134" height="45"/></Link>
+            <Link to="/" className="gold-footer-logo"><img src={`${import.meta.env.BASE_URL}assets/images/figma-home/logo.svg`} alt="Jewelry" width="134" height="45"/></Link>
             <nav aria-label="پیوندهای فوتر">
               <ul className="gold-footer-links">
                 {links.map(([label, href]) => <li key={href}><Link to={href}>{label}</Link></li>)}
@@ -50,7 +50,7 @@ export default function Footer() {
           <div className="gold-footer-section gold-footer-licenses">
             <figure className="gold-footer-license-preview">
               <figcaption>نمونهٔ طراحی — مجوزها تأیید نشده‌اند</figcaption>
-              <img src="/assets/images/figma-footer/license-layout-sample.png" alt="تصویر نمونه چیدمان پروانه کسب و نشان‌ها در طرح فیگما؛ این تصویر تأیید اعتبار فروشگاه نیست" width="584" height="824" loading="lazy"/>
+              <img src={`${import.meta.env.BASE_URL}assets/images/figma-footer/license-layout-sample.png`} alt="تصویر نمونه چیدمان پروانه کسب و نشان‌ها در طرح فیگما؛ این تصویر تأیید اعتبار فروشگاه نیست" width="584" height="824" loading="lazy"/>
             </figure>
           </div>
         </div>
