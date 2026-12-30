@@ -5,6 +5,7 @@ import ProductCard from '../ui/ProductCard.jsx'
 import NavigationArrow from '../ui/NavigationArrow.jsx'
 import { discountProducts, newProducts } from '../../data/home.js'
 import SectionHeading from './SectionHeading.jsx'
+import SectionMarker from './SectionMarker.jsx'
 
 export default function ProductSection({ title, variant = 'new' }) {
   const [offset, setOffset] = useState(0)
@@ -20,6 +21,7 @@ export default function ProductSection({ title, variant = 'new' }) {
         {variant === 'discount' ? <SectionHeading title={<>محصولات <span className="text-[color:var(--color-primary)]">دارای تخفیف</span></>} href="/shop?discount=1&sort=discount"/> : (
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3 text-sm font-semibold sm:text-base">
+              <SectionMarker/>
               <button type="button" aria-pressed={sort === 'newest'} onClick={() => { setSort('newest'); setOffset(0) }} className={`cursor-pointer border-b-2 pb-2 ${sort === 'newest' ? 'border-[color:var(--color-primary)]' : 'border-transparent'}`}>{title}</button>
               <button type="button" aria-pressed={sort === 'bestselling'} onClick={() => { setSort('bestselling'); setOffset(0) }} className={`cursor-pointer border-b-2 pb-2 ${sort === 'bestselling' ? 'border-[color:var(--color-primary)]' : 'border-transparent'}`}>پرفروش‌ترین‌ها</button>
             </div>

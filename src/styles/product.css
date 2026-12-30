@@ -68,9 +68,6 @@
 .pd-review-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; padding: 12px 0; }
 .pd-review-heading .pd-button { min-height: 32px; padding: 6px 12px; }
 .pd-review-score { display: grid; gap: 8px; border-bottom: 1px solid var(--color-border); padding-bottom: 12px; font-size: 12px; color: var(--color-button); }
-.pd-reaction-counts { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 4px; }
-.pd-reaction-counts>span { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 3px; border: 1px solid var(--color-border); padding: 5px 2px; border-radius: 5px; }
-.pd-reaction-counts>span>span { font-size: 18px; }
 .pd-review-card { margin-top: 12px; border: 1px solid var(--color-border); border-radius: 8px; padding: 12px; background: var(--color-white); font-size: 12px; line-height: 1.9; overflow-wrap: anywhere; }
 .pd-review-author { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
 .pd-review-author small { margin-inline-start: auto; font-size: 10px; color: var(--color-button); }
@@ -119,93 +116,3 @@
   .pd-buy-row { grid-template-columns: 1fr; }
   .pd-price strong { font-size: 18px; }
 }
-
-/* Product Detail - Chevron Fix */
-
-.pd-select-line select {
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2380614D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: left 16px center;
-  background-size: 15px;
-
-  padding-inline-end: 38px;
-}
-
-.pd-detail-chevron {
-  font-size: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B5947C' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 14px;
-}
-
-
-/* FT04 - Select Alignment and RTL Arrow Fix */
-
-.pd-select-line {
-  display: grid;
-  grid-template-columns: 92px 116px 116px;
-  align-items: center;
-  gap: 7px;
-}
-
-.pd-select-line select {
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  height: 36px;
-  padding-inline-start: 10px;
-  padding-inline-end: 28px;
-  text-align: center;
-  background-position: left 9px center;
-  background-size: 15px;
-}
-
-.pd-select-line .pd-guide-link {
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  height: 36px;
-  padding-inline: 6px;
-}
-
-/* RTL arrows: explicit visual direction */
-
-.pd-gallery-nav > button,
-.pd-related-carousel > button {
-  font-size: 0;
-  direction: ltr;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 17px;
-}
-
-/* Previous: right arrow */
-
-.pd-gallery-nav > button:first-child,
-.pd-related-carousel > button:first-child {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2380614D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E");
-}
-
-/* Next: left arrow */
-
-.pd-gallery-nav > button:last-child,
-.pd-related-carousel > button:last-child {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2380614D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 6-6 6 6 6'/%3E%3C/svg%3E");
-}
-
-@media (max-width: 420px) {
-  .pd-select-line {
-    grid-template-columns: 82px minmax(0, 110px) minmax(0, 110px);
-    gap: 5px;
-  }
-
-  .pd-select-line .pd-guide-link {
-    font-size: 11px;
-  }
-}
-

@@ -1,11 +1,12 @@
 import { useState } from 'react'
+import ProvinceCityFields from '../../components/address/ProvinceCityFields.jsx'
 import ActionButton from '../../components/ui/ActionButton.jsx'
 import { AccountHeading,AccountEmpty,AccountIcon } from '../../components/account/AccountUI.jsx'
 import { useDemoAddresses } from '../../hooks/useDemoAccount.js'
 import { blankAddress,saveAddress,deleteAddress,setDefaultAddress } from '../../services/demoAccount.js'
 import { normalizeDigits } from '../../services/demoAuth.js'
 
-const sample={label:'منزل نمونه',name:'خریدار نمونه',mobile:'09120000000',province:'استان نمونه',city:'شهر نمونه',address:'خیابان نمونه، پلاک ۱',postal:'0000000000'}
+const sample={label:'منزل نمونه',name:'خریدار نمونه',mobile:'09120000000',province:'فارس',city:'شیراز',address:'خیابان نمونه، پلاک ۱',postal:'0000000000'}
 function AddressForm({initial,onCancel,onSave}){
   const [draft,setDraft]=useState(initial??blankAddress)
   const [error,setError]=useState('')
@@ -16,7 +17,8 @@ function AddressForm({initial,onCancel,onSave}){
     catch(err){setError(err.message)}
   }
   return <section className="ac-panel ac-detail"><div className="ac-section-heading"><h2>{initial?'ویرایش آدرس':'افزودن آدرس'}</h2><button className="ac-text" type="button" onClick={()=>setDraft(sample)}>پر کردن اطلاعات نمونه</button></div><form className="ac-form" onSubmit={submit}><div className="ac-fields">
-    { [['label','عنوان آدرس'],['name','نام گیرنده'],['province','استان'],['city','شهر']].map(([key,title])=><label key={key}>{title}<input required maxLength={100} value={draft[key]} onChange={event=>field(key,event.target.value)}/></label>) }
+    { [['label','عنوان آدرس'],['name','نام گیرنده']].map(([key,title])=><label key={key}>{title}<input required maxLength={100} value={draft[key]} onChange={event=>field(key,event.target.value)}/></label>) }
+    <ProvinceCityFields draft={draft} setDraft={setDraft}/>
     <label>شماره تماس نمونه<input required dir="ltr" type="tel" inputMode="numeric" autoComplete="off" maxLength={11} value={draft.mobile} onChange={event=>field('mobile',normalizeDigits(event.target.value).replace(/\D/g,''))}/></label>
     <label>کدپستی نمونه<input required dir="ltr" inputMode="numeric" autoComplete="off" maxLength={10} value={draft.postal} onChange={event=>field('postal',normalizeDigits(event.target.value).replace(/\D/g,''))}/></label>
     <label className="ac-span">نشانی کامل<textarea required rows={3} maxLength={500} value={draft.address} onChange={event=>field('address',event.target.value)}/></label>

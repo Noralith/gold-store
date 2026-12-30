@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import ProvinceCityFields from '../components/address/ProvinceCityFields.jsx'
+import { validLocation } from '../data/locationOptions.js'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import Container from '../components/layout/Container.jsx'
 import CartIcon from '../components/cart/CartIcons.jsx'
@@ -15,7 +17,7 @@ import '../styles/checkout.css'
 
 const steps=['اطلاعات تحویل','روش پرداخت','تأیید نهایی']
 const blank={name:'',mobile:'',province:'',city:'',address:'',postal:''}
-const sample={name:'خریدار نمونه',mobile:'09120000000',province:'استان نمونه',city:'شهر نمونه',address:'خیابان نمونه، پلاک ۱',postal:'0000000000'}
+const sample={name:'خریدار نمونه',mobile:'09120000000',province:'فارس',city:'شیراز',address:'خیابان نمونه، پلاک ۱',postal:'0000000000'}
 
 function ShippingForm({ draft, setDraft, delivery, setDelivery, onNext, error }) {
   const addresses=useDemoAddresses()
@@ -43,8 +45,7 @@ function ShippingForm({ draft, setDraft, delivery, setDelivery, onNext, error })
       </fieldset>
       {delivery!=='pickup'&&<fieldset className="gs-fields-grid">
         <legend>آدرس دریافت</legend>
-        <label>استان<input required value={draft.province} onChange={event=>field('province',event.target.value)}/></label>
-        <label>شهر<input required value={draft.city} onChange={event=>field('city',event.target.value)}/></label>
+        <ProvinceCityFields draft={draft} setDraft={setDraft}/>
         <label className="gs-span-2">نشانی کامل<textarea rows={3} required value={draft.address} onChange={event=>field('address',event.target.value)}/></label>
         <label>کد پستی نمونه<input required dir="ltr" inputMode="numeric" maxLength={10} value={draft.postal} onChange={event=>field('postal',normalizeDigits(event.target.value).replace(/\D/g,''))}/></label>
       </fieldset>}
@@ -110,6 +111,7 @@ function CheckoutFlow() {
   function shipNext(event){
     event.preventDefault()
     if(!draft.name.trim()||!validDemoMobile(draft.mobile)){setError('نام و شماره تماس نمونه معتبر وارد کنید.');return}
+    if(delivery!=='pickup'&&!validLocation(draft.province,draft.city)){setError('استان و شهر معتبر را از فهرست انتخاب کنید.');return}
     if(delivery!=='pickup'&&(!draft.province.trim()||!draft.city.trim()||!draft.address.trim()||!/^\d{10}$/.test(draft.postal))){setError('نشانی و کد پستی نمونه را کامل کنید.');return}
     go(2)
   }

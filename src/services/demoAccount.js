@@ -1,3 +1,4 @@
+import { validLocation } from '../data/locationOptions.js'
 import createDemoStore from './createDemoStore.js'
 import { getDemoSession, normalizeDigits, validDemoMobile } from './demoAuth.js'
 import { orderStatus } from './demoOrders.js'
@@ -35,6 +36,7 @@ export function saveAddress(value, id = null) {
   const record = { label:clean(value.label),...addressToDraft(value) }
   record.mobile=normalizeDigits(record.mobile)
   record.postal=normalizeDigits(record.postal)
+  if (!validLocation(record.province,record.city)) throw new Error('استان و شهر معتبر را از فهرست انتخاب کنید.')
   if (Object.values(record).some(v=>!v) || !validDemoMobile(record.mobile) || !/^\d{10}$/.test(record.postal)) {
     throw new Error('تمام اطلاعات نشانی نمونه، شماره موبایل ۱۱ رقمی و کد پستی ۱۰ رقمی را کامل کنید.')
   }

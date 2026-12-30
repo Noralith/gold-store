@@ -16,15 +16,21 @@ const demoReviews = [{
   id: 'example-ring-review', productId: 'sample-ring', authorId: 'example-reviewer',
   name: 'کاربر نمونه', text: 'خیلی زیباست؛ بسته‌بندی شیک و زیبایی داشت.',
   reaction: 4, date: 'نمونه آزمایشی', reply: 'خوشحالیم که راضی بودید.',
+}, {
+  id: 'example-bracelet-review', productId: 'sample-bracelet', authorId: 'example-reviewer-2',
+  name: 'کاربر نمونه', text: 'ظرافت دستبند را دوست داشتم؛ برای هدیه انتخاب مناسبی بود.',
+  reaction: 4, date: 'نمونه آزمایشی',
 }]
 
 export const reviewStore = store
-export function getReviews(productId, snapshot) {
-  return [...store.read(snapshot).filter(item => item && item.productId === productId &&
+export function getAllReviews(snapshot) {
+  return [...store.read(snapshot).filter(item => item && typeof item.productId === 'string' &&
     Number.isInteger(item.reaction) && item.reaction >= 0 && item.reaction < 6 &&
-    typeof item.text === 'string'), ...demoReviews.filter(item => item.productId === productId)]
+    typeof item.text === 'string'), ...demoReviews]
 }
-
+export function getReviews(productId, snapshot) {
+  return getAllReviews(snapshot).filter(item => item.productId === productId)
+}
 export function reviewSummary(reviews) {
   const distribution = Array(6).fill(0)
   for (const review of reviews) distribution[review.reaction]++

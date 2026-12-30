@@ -16,9 +16,8 @@
 .gs-warning { color:var(--color-button); }
 .gs-text-button,.gs-back { color:var(--color-button); font-size:12px; text-decoration:underline; text-underline-offset:3px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; }
 .gs-text-button:disabled { cursor:not-allowed; opacity:.5; }
-.gs-cart-drawer { position:fixed; inset:auto; top:clamp(12px,8vh,105px); left:max(12px,calc((100vw - 1184px)/2)); margin:0; width:min(394px,calc(100vw - 24px)); height:min(620px,calc(100dvh - clamp(12px,8vh,105px) - 12px)); max-width:none; max-height:none; background:var(--color-white); color:var(--color-text); border:1px solid var(--color-border); border-radius:10px; padding:0; box-shadow:0 8px 30px #80614d28; overflow:hidden; }
+.gs-cart-drawer { position:fixed; inset:auto; top:clamp(12px,8vh,105px); left:max(12px,calc((100vw - 1184px)/2)); margin:0; width:min(394px,calc(100vw - 24px)); height:min(620px,calc(100dvh - clamp(12px,8vh,105px) - 12px)); max-width:none; max-height:none; background:var(--color-white); color:var(--color-text); border:1px solid var(--color-border); border-radius:10px; padding:0; box-shadow:0 8px 30px color-mix(in srgb,var(--color-button) 16%,transparent); overflow:hidden; }
 .gs-cart-drawer[open] { display:block; animation:gs-cart-enter 180ms ease-out; }
-.gs-cart-drawer::backdrop { background:#17171720; }
 @keyframes gs-cart-enter { from { transform:translateX(-22px); opacity:.5; } to { transform:translateX(0); opacity:1; } }
 @media(prefers-reduced-motion:reduce) { .gs-cart-drawer[open] {animation:none;} }
 .gs-cart-content { display:flex; flex-direction:column; gap:9px; padding:12px; background:var(--color-white); min-width:0; }
@@ -76,7 +75,7 @@
 .gs-step:not(:last-child)::after { content:''; position:absolute; top:17px; inset-inline-start:calc(50% + 28px); width:calc(100% - 56px); height:1px; background:var(--color-border); }
 .gs-step span { display:grid; place-items:center; width:35px;height:35px; border-radius:50%; border:1px solid var(--color-border); background:var(--color-bg); line-height:1; font-weight:600; }
 .gs-step span svg{width:18px;height:18px;}
-.gs-step-active span { background:var(--color-button); color:white; border-color:var(--color-button); }
+.gs-step-active span { background:var(--color-button); color:var(--color-white); border-color:var(--color-button); }
 .gs-step-active strong { color:var(--color-text); }
 .gs-step-done span { background:var(--color-border); border-color:var(--color-primary); }
 .gs-checkout-columns { display:grid; align-items:start; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); gap:20px; }

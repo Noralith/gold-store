@@ -1,0 +1,19 @@
+.gold-section-marker-dot {
+  background-color: var(--color-border);
+  transition: background-color var(--motion-transition-content);
+}
+.gold-home-flow > section[data-home-active] .gold-section-marker-dot {
+  background-color: var(--color-primary);
+}
+
+/* No hidden-until-JS content or layout shifts. Reveal once as a section is
+   reached; animate its inner container, not the measured section boundary. */
+@media (prefers-reduced-motion: no-preference) {
+  .gold-home-flow > section[data-home-entered] > :first-child {
+    animation: gold-home-section-enter var(--motion-duration-content) var(--motion-ease-enter);
+  }
+  @keyframes gold-home-section-enter {
+    from { opacity: .84; translate: 0 var(--motion-distance-medium); }
+    to { opacity: 1; translate: 0 0; }
+  }
+}

@@ -6,10 +6,13 @@ import FeaturedCollections from '../components/home/FeaturedCollections.jsx'
 import Testimonials from '../components/home/Testimonials.jsx'
 import BlogPreview from '../components/home/BlogPreview.jsx'
 import BrandIntroduction from '../components/home/BrandIntroduction.jsx'
+import useHomeSectionMotion from '../hooks/useHomeSectionMotion.js'
+import '../styles/home-motion.css'
 
 export default function HomePage() {
+  const rootRef = useHomeSectionMotion()
   return (
-    <>
+    <div ref={rootRef} className="gold-home-flow">
       <Hero />
       <Benefits />
       <Categories />
@@ -19,6 +22,6 @@ export default function HomePage() {
       <Testimonials />
       <BlogPreview />
       <BrandIntroduction />
-    </>
+    </div>
   )
 }

@@ -1,5 +1,3 @@
-import { DEMO_PROFILE_ID } from '../services/profilePhoto.js'
-
 const image = name => `/assets/images/figma-home/${name}.svg`
 
 export const benefits = [
@@ -46,11 +44,6 @@ export const collections = [
   { title: '۱ تا ۵ گرم', query: 'weightMin=1&weightMax=5', src: image('weight-1-5') },
   { title: '۵ تا ۱۰ گرم', query: 'weightMin=5&weightMax=10', src: image('weight-5-10') },
   { title: 'بیش‌تر از ۱۰ گرم', query: 'weightMin=10', src: image('weight-over-10') },
-]
-
-export const testimonials = [
-  { id: 'home-review-1', authorId: DEMO_PROFILE_ID, name: 'نظر نمونه حساب آزمایشی', text: 'نمونه بازخورد درباره کیفیت بسته‌بندی و تجربه دریافت سفارش.', photoUrl: null },
-  { id: 'home-review-2', authorId: 'demo-reviewer-2', name: 'نمونه نظر ۲', text: 'نمونه بازخورد درباره انتخاب محصول و تجربه خرید.', photoUrl: null },
 ]
 
 export const articles = [

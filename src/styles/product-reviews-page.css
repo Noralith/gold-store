@@ -1,0 +1,12 @@
+.gold-product-review-page { padding-block:34px 60px; }
+.gold-product-review-page h1 { font-size:clamp(20px,3vw,28px); font-weight:700; margin-block:14px 22px; }
+.gold-product-review-back { color:var(--color-button); font-size:13px; text-decoration:underline; text-underline-offset:4px; }
+.gold-product-review-columns { display:grid; grid-template-columns:minmax(0,320px) minmax(0,1fr); gap:24px; align-items:start; }
+.gold-product-review-summary { display:grid; gap:14px; min-width:0; padding:16px; border:1px solid var(--color-border); background:var(--color-white); border-radius:var(--radius-card); text-align:center; }
+.gold-product-review-photo { display:grid; place-items:center; aspect-ratio:1; overflow:hidden; border:1px solid var(--color-border); border-radius:var(--radius-card); }
+.gold-product-review-photo img { width:100%; height:100%; object-fit:contain; }
+.gold-product-review-summary h2 { font-size:16px; font-weight:600; }
+.gold-product-review-summary p { color:var(--color-button); font-size:13px; }
+.gold-product-review-list { min-width:0; }
+.gold-product-review-list .pd-reviews { margin-top:0; }
+@media(max-width:740px) { .gold-product-review-columns { grid-template-columns:1fr; gap:18px; } .gold-product-review-summary { max-width:420px; width:100%; margin-inline:auto; } .gold-product-review-photo { max-height:250px; } }

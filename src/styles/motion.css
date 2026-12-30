@@ -1,0 +1,58 @@
+/*
+ * FT08.1 — Gold Store motion foundation.
+ * Colors, borders, radii, layout and focus remain owned by the design system.
+ * Only explicit visual properties are transitioned. Avoid transition: all.
+ */
+:root {
+  --motion-duration-fast: 150ms;
+  --motion-duration-control: 200ms;
+  --motion-duration-content: 250ms;
+  --motion-duration-panel: 320ms;
+
+  --motion-ease-standard: ease;
+  --motion-ease-enter: cubic-bezier(.22, 1, .36, 1);
+  --motion-ease-exit: cubic-bezier(.4, 0, 1, 1);
+
+  --motion-transition-fast: var(--motion-duration-fast) var(--motion-ease-standard);
+  --motion-transition-control: var(--motion-duration-control) var(--motion-ease-standard);
+  --motion-transition-content: var(--motion-duration-content) var(--motion-ease-enter);
+  --motion-transition-panel: var(--motion-duration-panel) var(--motion-ease-enter);
+
+  --motion-distance-small: 4px;
+  --motion-distance-medium: 12px;
+  --motion-scale-hover: 1.02;
+  --motion-scale-press: .98;
+}
+
+/* Bridge the established token without editing tokens.css or its palette.
+ * Scoped to MainLayout; all public pages and account pages inherit it.
+ */
+.gold-motion-root {
+  --transition: var(--motion-transition-control);
+}
+
+/* Legacy product / checkout controls get the same color transitions as
+ * ActionButton and ActionLink. Leave dimensions and hover colors unchanged.
+ */
+.gold-motion-root :where(.pd-button, .gs-button, .gs-small-button) {
+  transition:
+    background-color var(--motion-transition-control),
+    border-color var(--motion-transition-control),
+    color var(--motion-transition-control);
+}
+
+/* No blanket disable of status animations or focus feedback. The variables
+ * make token-driven motion instantaneous when the OS asks for reduced motion.
+ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-fast: 0ms;
+    --motion-duration-control: 0ms;
+    --motion-duration-content: 0ms;
+    --motion-duration-panel: 0ms;
+    --motion-distance-small: 0px;
+    --motion-distance-medium: 0px;
+    --motion-scale-hover: 1;
+    --motion-scale-press: 1;
+  }
+}

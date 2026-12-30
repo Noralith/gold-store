@@ -1,16 +1,25 @@
-﻿:root {
+/* Brand palette: Figma پالت رنگی(1).svg */
+:root {
   --color-bg: #FFF9F4;
   --color-primary: #B5947C;
   --color-border: #E6D4C6;
-  --color-text: #000000;
-  --color-text-dark: #171717;
-  --color-white: #FFFFFF;
+  --color-text: #060606;
+  --color-text-dark: var(--color-text);
+  --color-surface: #FEFEFE;
+  --color-white: var(--color-surface);
 
+  /* Preserve approved Option 2 button shades (not supplied in the palette). */
   --color-button: #80614D;
   --color-button-hover: #73533D;
   --color-button-active: #73533D;
-  --color-button-disabled: #E6D4C6;
-  --color-focus: #73533D;
+  --color-button-disabled: var(--color-border);
+  --color-focus: var(--color-button-hover);
   --radius-card: 8px;
   --transition: 200ms ease;
+}
+
+/* Tailwind v4 utilities bg-white / text-white / bg-black etc. inherit brand tokens. */
+@theme inline {
+  --color-white: var(--color-surface);
+  --color-black: var(--color-text);
 }

@@ -1,0 +1,7 @@
+/* The header has z-index 50. Only the underlying page is dimmed/blurred. */
+.gold-mega-backdrop {
+  position:fixed;
+  inset:0;
+  z-index:40;
+  touch-action:none;
+}

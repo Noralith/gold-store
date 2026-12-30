@@ -1,0 +1,8 @@
+.gold-rating { display:inline-flex; flex-wrap:wrap; align-items:center; gap:5px 10px; color:var(--color-button); min-width:0; line-height:1.55; }
+.gold-rating-stars { display:inline-flex; direction:rtl; align-items:center; gap:3px; flex-shrink:0; }
+.gold-rating-star { display:block; position:relative; width:var(--rating-star-size,20px); height:var(--rating-star-size,20px); flex:none; }
+.gold-rating-star svg { display:block; width:100%; height:100%; }
+.gold-rating-star-fill { position:absolute; inset:0; clip-path:inset(0 0 0 calc(100% - var(--star-fill))); }
+.gold-rating-caption { font-size:12px; }
+.gold-rating-compact { --rating-star-size:14px; display:flex; flex-direction:column; justify-content:center; gap:2px; min-height:40px; }
+.gold-rating-compact .gold-rating-caption { font-size:10px; text-align:center; }

@@ -32,6 +32,7 @@
   border-radius: 9999px;
   overflow: hidden;
   pointer-events: none;
+  transition: background-color var(--motion-transition-control);
 }
 /* The fade is clipped to the inner photo, never covering the outer border. */
 .collection-card-overlay::after {
@@ -72,54 +73,22 @@
   line-height: 1.4;
   color: var(--color-text);
   pointer-events: none;
+  transition: color var(--motion-transition-control), scale var(--motion-transition-content);
 }
-
-/* Shared collection card hover effect */
-
-.collection-card::after {
-  content: '';
-  position: absolute;
-  inset: var(--collection-photo-inset-y)
-         var(--collection-photo-inset-x);
-  border-radius: 9999px;
-  background-color: rgb(23 23 23 / 62%);
-  opacity: 0;
-  pointer-events: none;
-  z-index: 1;
-  transition: opacity var(--transition);
+/* Preserve the source frame: animate only the overlay and label. */
+.collection-card:focus-visible .collection-card-overlay {
+  background-color: color-mix(in srgb, var(--color-text) 24%, transparent);
 }
-
-.collection-card-title {
-  z-index: 2;
-  transition: color var(--transition), transform var(--transition);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .collection-card:hover::after {
-    opacity: 1;
-  }
-
-  .collection-card:hover .collection-card-title {
-    color: var(--color-white); transform: translateY(-50%) scale(1.08);
-    text-decoration: none;
-  }
-}
-
-.collection-card:focus-visible::after {
-  opacity: 1;
-}
-
 .collection-card:focus-visible .collection-card-title {
-  color: var(--color-white); transform: translateY(-50%) scale(1.08);
-  text-decoration: none;
+  color: var(--color-white);
+  scale: var(--motion-scale-hover);
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .collection-card::after,
-  .collection-card-title {
-    transition: none;
+@media (hover: hover) and (pointer: fine) {
+  .collection-card:hover .collection-card-overlay {
+    background-color: color-mix(in srgb, var(--color-text) 24%, transparent);
+  }
+  .collection-card:hover .collection-card-title {
+    color: var(--color-white);
+    scale: var(--motion-scale-hover);
   }
 }
-
-
-

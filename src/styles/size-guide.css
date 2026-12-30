@@ -10,7 +10,7 @@
 .size-guide-photo { border-radius: var(--radius-card); overflow: hidden; }
 .size-guide-photo img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
 .size-guide-illustrations { display: grid; max-width: 610px; margin: 28px auto; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
-.size-guide-illustrations img { display: block; width: 100%; height: auto; aspect-ratio: 1.65; object-fit: contain; border-radius: 9px; border: 1px solid var(--color-border); background: white; }
+.size-guide-illustrations img { display: block; width: 100%; height: auto; aspect-ratio: 1.65; object-fit: contain; border-radius: 9px; border: 1px solid var(--color-border); background:var(--color-white); }
 .size-guide-table-section { max-width: 610px; margin: 26px auto 0; }
 .size-guide-table-section h2 { font-size: 15px; font-weight: 600; text-align: center; margin-bottom: 18px; }
 .size-guide-length-image { display: block; width: min(100%, 425px); margin: 0 auto 28px; border-radius: 9px; border: 1px solid var(--color-border); }

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { categoryHref, megaMenuTabs } from '../../data/megaMenu.js'
 import '../../styles/mega-menu.css'
@@ -13,6 +13,7 @@ function CategoryLink({ to, children, onNavigate, className = '' }) {
 }
 
 export default function MegaMenu({ id, onNavigate }) {
+  const contentRef = useRef(null)
   const [activeId, setActiveId] = useState(megaMenuTabs[0].id)
   const active = megaMenuTabs.find(tab => tab.id === activeId) ?? megaMenuTabs[0]
 
@@ -24,14 +25,14 @@ export default function MegaMenu({ id, onNavigate }) {
             key={tab.id}
             type="button"
             aria-pressed={tab.id === activeId}
-            onClick={() => setActiveId(tab.id)}
+            onClick={() => { setActiveId(tab.id); contentRef.current?.scrollTo({ top: 0, behavior: 'instant' }) }}
             className={`mega-tab ${tab.id === activeId ? 'mega-tab-active' : ''}`}
           >
             {tab.title}
           </button>
         ))}
       </div>
-      <nav className="mega-content" aria-label={`محصولات ${active.title}`}>
+      <nav ref={contentRef} className="mega-content" aria-label={`محصولات ${active.title}`}>
         <div className="mega-columns">
           {active.columns.map((column, index) => (
             <div className="mega-column" key={column.slug}>

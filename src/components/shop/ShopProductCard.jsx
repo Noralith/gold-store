@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import useFavorite from '../../hooks/useFavorite.js'
 import useProductReviews from '../../hooks/useProductReviews.js'
+import StarRating from '../ui/StarRating.jsx'
 import { discountPercent } from '../../data/shopFilters.js'
 
 const money = value => new Intl.NumberFormat('fa-IR').format(value)
@@ -29,7 +30,7 @@ export default function ShopProductCard({ product, selected }) {
       </div>
       <Link to={href} className="shop-product-title">{product.title}</Link>
       <p className="shop-product-rating">
-        {rating == null ? 'هنوز امتیازی ثبت نشده' : <><span aria-hidden="true">★</span> {new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 1 }).format(rating)} از ۵ ({money(reviewCount)} نظر)</>}
+        <StarRating rating={rating} reviewCount={reviewCount} compact/>
       </p>
       <div className="shop-product-price">
         <strong>{money(product.price)} تومان</strong>

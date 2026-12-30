@@ -1,0 +1,10 @@
+.gold-home-reviews { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-inline:clamp(0px,3vw,44px); }
+.gold-home-review { display:grid; grid-template-columns:clamp(80px,11vw,120px) minmax(0,1fr); align-items:center; gap:14px; min-width:0; border:1px solid var(--color-border); border-radius:var(--radius-card); background:var(--color-white); padding:14px; }
+.gold-home-review:hover { border-color:var(--color-button); }
+.gold-home-review-image { display:grid; place-items:center; aspect-ratio:1; border-radius:var(--radius-card); overflow:hidden; background:var(--color-white); border:1px solid var(--color-border); text-align:center; font-size:11px; }
+.gold-home-review-image img { display:block; width:100%; height:100%; object-fit:contain; }
+.gold-home-review-copy { min-width:0; display:grid; gap:5px; overflow-wrap:anywhere; }
+.gold-home-review-copy h3 { font-weight:600; font-size:14px; }
+.gold-home-review-text { font-size:12px; line-height:1.85; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.gold-home-review-link { font-size:11px; color:var(--color-button); font-weight:600; }
+@media(max-width:700px) { .gold-home-reviews { grid-template-columns:1fr; margin-inline:0; } }

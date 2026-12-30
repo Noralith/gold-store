@@ -1,0 +1,19 @@
+/* Shared visual contract for the shopping cart and category mega menu.
+   Keep positioning, sizing and panel-specific behavior in their own styles. */
+:root {
+  --overlay-backdrop-opacity: 15%;
+  --overlay-backdrop-blur: 3px;
+}
+
+.gold-mega-backdrop,
+.gs-cart-drawer::backdrop {
+  background: color-mix(in srgb, var(--color-text) var(--overlay-backdrop-opacity), transparent);
+  -webkit-backdrop-filter: blur(var(--overlay-backdrop-blur));
+  backdrop-filter: blur(var(--overlay-backdrop-blur));
+}
+
+/* Preserve the viewport and scrollbar gutter while either surface is open. */
+html:has(.gold-mega-backdrop, .gs-cart-drawer[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}

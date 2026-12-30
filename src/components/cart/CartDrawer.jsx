@@ -5,12 +5,10 @@ import '../../styles/checkout.css'
 export default function CartDrawer({ onClose }) {
   const ref = useRef(null)
   useEffect(()=>{
+    // Shared overlay stylesheet locks root scrolling for the open dialog.
     const dialog = ref.current
-    const oldOverflow = document.body.style.overflow
-    document.body.style.overflow='hidden'
     if (dialog && !dialog.open) dialog.showModal()
     return ()=>{
-      document.body.style.overflow=oldOverflow
       if (dialog?.open) dialog.close()
     }
   },[])

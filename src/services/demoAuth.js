@@ -35,6 +35,6 @@ export function normalizeDigits(value) {
 export function validDemoMobile(value) { return /^09\d{9}$/.test(normalizeDigits(value).trim()) }
 export function safeReturnPath(value) {
   // Allow known internal routes only. Never accept protocol-relative/external URLs.
-  const allowed = /^(?:\/|\/cart|\/checkout(?:\/(?:pay|result)\/GS-[A-Za-z0-9-]+)?|\/account(?:\/(?:profile|addresses|favorites|notifications|reviews|wallet|custom-orders|orders(?:\/GS-[A-Za-z0-9-]+)?))?|\/product\/[A-Za-z0-9_-]+)$/
+  const allowed = /^(?:\/|\/cart|\/checkout(?:\/(?:pay|result)\/GS-[A-Za-z0-9-]+)?|\/account(?:\/(?:profile|addresses|favorites|notifications|reviews|wallet|custom-orders|orders(?:\/GS-[A-Za-z0-9-]+)?))?|\/product\/[A-Za-z0-9_-]+(?:\/reviews)?)$/
   return typeof value === 'string' && allowed.test(value) ? value : '/account'
 }

@@ -1,0 +1,40 @@
+/*
+ * FT08.2: shared micro-interactions. Use individual scale/translate properties
+ * so existing layout transforms, arrow directions and fixed panel geometry
+ * stay intact. No hover-only controls or layout reflow.
+ */
+.gold-motion-root :where(.gold-home-card-image, .gold-category-image, .gold-home-blog-image) {
+  display:block;
+  overflow:hidden;
+}
+.gold-motion-root :where(.gold-home-card-image, .shop-product-image-link, .gold-category-image, .gold-home-blog-image, .blog-card-image, .gold-home-review-image, .gold-customer-review-image) > img {
+  transition:scale var(--motion-transition-content);
+}
+
+.gold-motion-root :where(.gold-home-card, .shop-product-card, .gold-category-card, .gold-home-blog-card, .blog-card, .gold-home-review) {
+  transition:border-color var(--motion-transition-control), box-shadow var(--motion-transition-control);
+}
+.gold-motion-root :where(.gold-action, .shop-button, .pd-button, .gs-button, .gs-small-button, .gold-nav-arrow, .gold-home-card-heart, .shop-product-heart) {
+  transition:background-color var(--motion-transition-control), border-color var(--motion-transition-control),
+    color var(--motion-transition-control), scale var(--motion-transition-fast);
+}
+.gold-motion-root :where(.gold-action, .shop-button, .pd-button, .gs-button, .gs-small-button, .gold-nav-arrow, .gold-home-card-heart, .shop-product-heart):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):active {
+  scale:var(--motion-scale-press);
+}
+.gold-motion-root :where(.gold-home-card-heart, .shop-product-heart) svg {
+  transition:scale var(--motion-transition-content);
+}
+.gold-motion-root :where(.gold-home-card-heart, .shop-product-heart)[aria-pressed="true"] svg {
+  scale:var(--motion-scale-hover);
+}
+
+@media (hover:hover) and (pointer:fine) {
+  .gold-motion-root :where(.gold-home-card, .shop-product-card, .gold-category-card, .gold-home-blog-card, .blog-card, .gold-home-review):hover {
+    border-color:var(--color-primary);
+    box-shadow:0 4px 14px color-mix(in srgb,var(--color-button) 11%,transparent);
+  }
+  .gold-motion-root :where(.gold-home-card, .shop-product-card, .gold-category-card, .gold-home-blog-card, .blog-card, .gold-home-review, .gold-customer-review-image):hover :where(.gold-home-card-image, .shop-product-image-link, .gold-category-image, .gold-home-blog-image, .blog-card-image, .gold-home-review-image) > img,
+  .gold-motion-root .gold-customer-review-image:hover > img {
+    scale:var(--motion-scale-hover);
+  }
+}

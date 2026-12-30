@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import Container from './Container.jsx'
 import MegaMenu from './MegaMenu.jsx'
+import '../../styles/mega-backdrop.css'
 
 const navItems = [
   ['صفحه اصلی', '/'],
@@ -23,22 +25,28 @@ function Icon({ name }) {
   return <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>
 }
 
-export default function Header({ onOpenCart, cartCount = 0, signedIn = false }) {
+export default function Header({ onOpenCart, onScrollHome, cartCount = 0, signedIn = false }) {
   const location = useLocation()
   const headerRef = useRef(null)
+  const backdropRef = useRef(null)
   const menuButtonRef = useRef(null)
   const desktopCategoryRef = useRef(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [categoriesOpen, setCategoriesOpen] = useState(false)
   const closeMenu = () => { setMenuOpen(false); setCategoriesOpen(false) }
 
+  const closeCategories = () => {
+    closeMenu()
+    const trigger = [desktopCategoryRef.current, menuButtonRef.current]
+    trigger.find(element => element?.getClientRects().length)?.focus()
+  }
+
   const handleHomeClick = event => {
     closeMenu()
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     if (location.pathname === '/') {
       if (!location.search && !location.hash) event.preventDefault()
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      window.scrollTo({ top: 0, left: 0, behavior: reducedMotion ? 'instant' : 'smooth' })
+      onScrollHome()
     }
   }
 
@@ -51,7 +59,13 @@ export default function Header({ onOpenCart, cartCount = 0, signedIn = false }) 
   useEffect(() => {
     if (!menuOpen && !categoriesOpen) return
     const handlePointerDown = event => {
-      if (!headerRef.current?.contains(event.target)) {
+      if (!headerRef.current?.contains(event.target) && !backdropRef.current?.contains(event.target)) {
+        setMenuOpen(false)
+        setCategoriesOpen(false)
+      }
+    }
+    const handleFocusIn = event => {
+      if (categoriesOpen && !headerRef.current?.contains(event.target)) {
         setMenuOpen(false)
         setCategoriesOpen(false)
       }
@@ -65,16 +79,27 @@ export default function Header({ onOpenCart, cartCount = 0, signedIn = false }) 
         : [menuButtonRef.current]
       trigger.find(element => element?.getClientRects().length)?.focus()
     }
+    const breakpoint = window.matchMedia('(min-width: 768px)')
+    const handleBreakpoint = () => { setMenuOpen(false); setCategoriesOpen(false) }
+    breakpoint.addEventListener('change', handleBreakpoint)
     document.addEventListener('pointerdown', handlePointerDown)
     document.addEventListener('keydown', handleKeyDown)
+    document.addEventListener('focusin', handleFocusIn)
     return () => {
+      breakpoint.removeEventListener('change', handleBreakpoint)
       document.removeEventListener('pointerdown', handlePointerDown)
       document.removeEventListener('keydown', handleKeyDown)
+      document.removeEventListener('focusin', handleFocusIn)
     }
   }, [menuOpen, categoriesOpen])
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-50 shrink-0 bg-[color:var(--color-bg)]">
+    <>
+    {categoriesOpen && createPortal(
+      <div ref={backdropRef} className="gold-mega-backdrop" aria-hidden="true" onClick={closeCategories}/>,
+      document.body
+    )}
+    <header data-site-header ref={headerRef} className="sticky top-0 z-50 shrink-0 bg-[color:var(--color-bg)]">
       <Container>
         <div className="flex min-h-[85px] items-center justify-between gap-3 border-b border-[color:var(--color-border)]">
           <div className="flex items-center gap-2">
@@ -130,5 +155,6 @@ export default function Header({ onOpenCart, cartCount = 0, signedIn = false }) 
         )}
       </Container>
     </header>
+    </>
   )
 }

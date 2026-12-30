@@ -1,0 +1,4 @@
+.gold-review-preview { display:grid; gap:5px; font-size:13px; line-height:1.85; overflow-wrap:anywhere; }
+.gold-review-preview-author { display:flex; align-items:center; flex-wrap:wrap; gap:5px 8px; color:var(--color-button); font-size:11px; }
+.gold-review-preview-author small { color:inherit; }
+.gold-review-preview-compact { font-size:12px; }
