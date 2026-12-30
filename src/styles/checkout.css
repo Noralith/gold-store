@@ -122,11 +122,6 @@
 .gs-summary-product small { color:var(--color-button); }
 .gs-summary-totals { border-top:1px solid var(--color-border); padding-top:12px; display:grid; gap:12px; }
 .gs-grand-total { border-top:1px solid var(--color-border); padding-top:12px; color:var(--color-button); font-weight:700; }
-.gs-login-page { padding-block:40px; }
-.gs-login-panel { max-width:435px; margin:auto; padding:28px; border:1px solid var(--color-border); border-radius:var(--radius-card); background:var(--color-white); display:grid; gap:18px; }
-.gs-login-panel h1 { font-size:22px;font-weight:700; }
-.gs-login-logo { width:128px;height:auto; margin-inline:auto; }
-.gs-login-panel .gs-back { justify-self:start; }
 .gs-gateway,.gs-result,.gs-flow-empty { display:grid; gap:17px; justify-items:center; text-align:center; font-size:14px; line-height:1.85; }
 .gs-gateway h2,.gs-result h2,.gs-flow-empty h1 { font-size:20px; font-weight:700; }
 .gs-gateway-icon,.gs-result-icon { display:grid; place-items:center; width:66px;height:66px; background:var(--color-bg); border:1px solid var(--color-border); border-radius:50%; color:var(--color-button); }
@@ -143,7 +138,6 @@
   .gs-fields-grid { gap:10px; }
   .gs-steps { padding:13px 6px; }
   .gs-step { font-size:11px; }
-  .gs-login-panel { padding:20px; }
 }
 @media (max-width:400px) {
   .gs-cart-content { padding:9px; }

@@ -32,10 +32,6 @@
     border-color var(--motion-transition-fast, var(--transition)),
     color var(--motion-transition-fast, var(--transition));
 }
-/* FT04's approved local CSS used decorative background chevrons. Only the
-   migrated SVG controls suppress those old images to avoid drawing two icons;
-   the user's other product.css fixes remain untouched. */
-.gold-nav-arrow { background-image:none !important; }
 .gold-nav-filled { background-color:var(--color-border); }
 .gold-nav-arrow:not(:disabled):hover { border-color:var(--color-primary); }
 .gold-nav-arrow:disabled { opacity:.4; cursor:not-allowed; }

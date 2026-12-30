@@ -6,9 +6,8 @@ import ShopFilters from '../components/shop/ShopFilters.jsx'
 import ShopProductCard from '../components/shop/ShopProductCard.jsx'
 import { catalog, PAGE_SIZE, shopImages, sortOptions } from '../data/shopCatalog.js'
 import { filterCatalog, readShopFilters, serializeShopFilters } from '../data/shopFilters.js'
+import { formatNumber } from '../utils/formatNumber.js'
 import '../styles/shop.css'
-
-const fa = value => new Intl.NumberFormat('fa-IR').format(value)
 
 function SearchForm({ initial, focus, onSearch }) {
   const [query, setQuery] = useState(initial)
@@ -37,7 +36,7 @@ function Pagination({ page, total, onPage }) {
     <nav className="shop-pagination" aria-label="صفحه‌بندی محصولات">
       <button type="button" disabled={page === 1} onClick={() => onPage(page - 1)} aria-label="صفحه قبلی">‹</button>
       {entries.map(entry => typeof entry === 'string' ? <span key={entry} className="shop-page-gap">…</span> : (
-        <button type="button" key={entry} aria-current={page === entry ? 'page' : undefined} onClick={() => onPage(entry)}>{fa(entry)}</button>
+        <button type="button" key={entry} aria-current={page === entry ? 'page' : undefined} onClick={() => onPage(entry)}>{formatNumber(entry)}</button>
       ))}
       <button type="button" disabled={page === total} onClick={() => onPage(page + 1)} aria-label="صفحه بعدی">›</button>
     </nav>
@@ -78,7 +77,7 @@ export default function ShopPage() {
           <ShopFilters filters={filters} onChange={update} onClear={clear} open={mobileFilters} />
           <section className="shop-results" ref={resultsRef} aria-label="محصولات فروشگاه">
             <div className="shop-toolbar">
-              <p aria-live="polite">{fa(filtered.length)} محصول <span>صفحه {fa(page)} از {fa(totalPages)}</span></p>
+              <p aria-live="polite">{formatNumber(filtered.length)} محصول <span>صفحه {formatNumber(page)} از {formatNumber(totalPages)}</span></p>
               <select value={filters.sort} aria-label="مرتب‌سازی محصولات" onChange={event => update({ sort: event.target.value })}>
                 {sortOptions.map(option => <option key={option.id} value={option.id}>{option.title}</option>)}
               </select>

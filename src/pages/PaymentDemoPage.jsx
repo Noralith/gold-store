@@ -1,4 +1,5 @@
-import { useEffect,useState } from 'react'
+import useCountdown from '../hooks/useCountdown.js'
+import { useState } from 'react'
 import { Link,Navigate,useNavigate,useParams } from 'react-router-dom'
 import Container from '../components/layout/Container.jsx'
 import CartIcon from '../components/cart/CartIcons.jsx'
@@ -11,12 +12,10 @@ import '../styles/checkout.css'
 
 function DemoGateway({order}) {
   const navigate=useNavigate()
-  const [now,setNow]=useState(()=>Date.now())
+  const { seconds, time } = useCountdown(order.expiresAt)
   const [error,setError]=useState('')
   const [processing,setProcessing]=useState(false)
-  useEffect(()=>{const timer=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(timer)},[])
-  const seconds=Math.max(0,Math.ceil((order.expiresAt-now)/1000))
-  const time=`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`
+
   function finish(outcome) {
     if(processing)return
     setProcessing(true)

@@ -1,13 +1,11 @@
 import { Link } from 'react-router-dom'
-import useFavorite from '../../hooks/useFavorite.js'
+import FavoriteButton from '../ui/FavoriteButton.jsx'
+import { formatNumber } from '../../utils/formatNumber.js'
 import useProductReviews from '../../hooks/useProductReviews.js'
 import StarRating from '../ui/StarRating.jsx'
 import { discountPercent } from '../../data/shopFilters.js'
 
-const money = value => new Intl.NumberFormat('fa-IR').format(value)
-
 export default function ShopProductCard({ product, selected }) {
-  const [favorite, toggleFavorite] = useFavorite(product.id)
   const { rating, reviewCount } = useProductReviews(product.id)
   const discount = discountPercent(product)
   const href = `/product/${encodeURIComponent(product.id)}`
@@ -23,18 +21,16 @@ export default function ShopProductCard({ product, selected }) {
             </span>
           )}
         </Link>
-        {!product.available ? <span className="shop-product-badge">ناموجود</span> : discount > 0 ? <span className="shop-product-badge">{money(discount)}٪</span> : null}
-        <button type="button" className="shop-product-heart" aria-label={favorite ? 'حذف از علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها'} aria-pressed={favorite} onClick={toggleFavorite}>
-          <svg viewBox="0 0 24 24" fill={favorite ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.8 8.7c0 3.3-7.1 8-8.8 9.3-1.7-1.3-8.8-6-8.8-9.3a4.5 4.5 0 0 1 8.8-1.2 4.5 4.5 0 0 1 8.8 1.2Z"/></svg>
-        </button>
+        {!product.available ? <span className="shop-product-badge">ناموجود</span> : discount > 0 ? <span className="shop-product-badge">{formatNumber(discount)}٪</span> : null}
+        <FavoriteButton productId={product.id} rounded className="shop-product-heart" />
       </div>
       <Link to={href} className="shop-product-title">{product.title}</Link>
       <p className="shop-product-rating">
         <StarRating rating={rating} reviewCount={reviewCount} compact/>
       </p>
       <div className="shop-product-price">
-        <strong>{money(product.price)} تومان</strong>
-        {discount > 0 && <del>{money(product.oldPrice)}</del>}
+        <strong>{formatNumber(product.price)} تومان</strong>
+        {discount > 0 && <del>{formatNumber(product.oldPrice)}</del>}
       </div>
       {product.available ? (
         <Link className="shop-button shop-product-buy" to={href}>خرید</Link>

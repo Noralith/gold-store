@@ -1,6 +1,6 @@
-import { useSyncExternalStore } from 'react'
+import useStoreSnapshot from './useStoreSnapshot.js'
 import { blogCommentStore } from '../services/demoBlogComments.js'
 
 export default function useBlogComments() {
-  return useSyncExternalStore(blogCommentStore.subscribe, blogCommentStore.snapshot, blogCommentStore.emptySnapshot)
+  return useStoreSnapshot(blogCommentStore)
 }

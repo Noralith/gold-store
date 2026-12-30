@@ -1,9 +1,9 @@
-import { useSyncExternalStore } from 'react'
+import useStoreSnapshot from './useStoreSnapshot.js'
 import { findProduct } from '../data/productDetail.js'
 import { getAllReviews, reviewStore, reviewSummary } from '../services/demoReviews.js'
 
 export default function useReviewEntries() {
-  const snapshot = useSyncExternalStore(reviewStore.subscribe, reviewStore.snapshot, reviewStore.emptySnapshot)
+  const snapshot = useStoreSnapshot(reviewStore)
   return getAllReviews(snapshot)
     .map(review => ({ review, product: findProduct(review.productId) }))
     .filter(item => item.product)

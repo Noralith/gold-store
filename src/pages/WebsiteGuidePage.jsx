@@ -5,7 +5,6 @@ import GuideVideo from '../components/guide/GuideVideo.jsx'
 import GuideTopics from '../components/guide/GuideTopics.jsx'
 import { getGuideSection } from '../data/websiteGuide.js'
 import { getMotionScrollBehavior } from '../utils/motion.js'
-import '../styles/website-guide.css'
 
 export default function WebsiteGuidePage() {
   const [params, setParams] = useSearchParams()

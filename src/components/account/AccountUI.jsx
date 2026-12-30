@@ -1,3 +1,4 @@
+import { formatNumber } from '../../utils/formatNumber.js'
 import { Link } from 'react-router-dom'
 import ActionLink from '../ui/ActionLink.jsx'
 import Chevron from '../ui/Chevron.jsx'
@@ -30,7 +31,7 @@ export const accountNav = [
   { to:'/account/wallet',title:'کیف پول و تراکنش‌ها',icon:'wallet' },
   { to:'/account/custom-orders',title:'سفارش‌های ساخت',icon:'custom' },
 ]
-export const number = value => new Intl.NumberFormat('fa-IR').format(value)
+export const number = formatNumber
 export const money = value => number(value)+' تومان'
 export const date = value => Number.isFinite(value)?new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium'}).format(value):'—'
 export function AccountHeading({title,children}) {

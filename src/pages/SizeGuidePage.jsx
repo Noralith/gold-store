@@ -2,7 +2,6 @@ import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import Container from '../components/layout/Container.jsx'
 import { sizeGuides } from '../data/sizeGuide.js'
 import { findProduct } from '../data/productDetail.js'
-import '../styles/size-guide.css'
 
 function SizeTable({ table }) {
   return (

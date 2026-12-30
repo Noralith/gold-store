@@ -1,9 +1,10 @@
+import { lazy } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import HomePage from '../pages/HomePage.jsx'
 import AboutPage from '../pages/AboutPage.jsx'
 import ContactPage from '../pages/ContactPage.jsx'
-import FaqPage from '../pages/FaqPage.jsx'
-import WebsiteGuidePage from '../pages/WebsiteGuidePage.jsx'
+import '../styles/faq.css'
+import '../styles/website-guide.css'
 import BlogPage from '../pages/BlogPage.jsx'
 import BlogPostPage from '../pages/BlogPostPage.jsx'
 import AccountLayout from '../pages/account/AccountLayout.jsx'
@@ -17,13 +18,18 @@ import ProductPage from '../pages/ProductPage.jsx'
 import ProductReviewsPage from '../pages/ProductReviewsPage.jsx'
 import CustomerReviewsPage from '../pages/CustomerReviewsPage.jsx'
 import TermsPage from '../pages/TermsPage.jsx'
-import SizeGuidePage from '../pages/SizeGuidePage.jsx'
+import '../styles/size-guide.css'
 import CartPage from '../pages/CartPage.jsx'
 import CheckoutPage from '../pages/CheckoutPage.jsx'
 import LoginPage from '../pages/LoginPage.jsx'
 import PaymentDemoPage from '../pages/PaymentDemoPage.jsx'
 import PaymentResultPage from '../pages/PaymentResultPage.jsx'
 import PlaceholderPage from '../pages/PlaceholderPage.jsx'
+
+// Keep guide styles eager to preserve the global CSS cascade.
+const FaqPage = lazy(() => import('../pages/FaqPage.jsx'))
+const WebsiteGuidePage = lazy(() => import('../pages/WebsiteGuidePage.jsx'))
+const SizeGuidePage = lazy(() => import('../pages/SizeGuidePage.jsx'))
 
 export default function AppRoutes() {
   return (

@@ -3,7 +3,6 @@ import Container from '../components/layout/Container.jsx'
 import PageBanner from '../components/layout/PageBanner.jsx'
 import FaqAccordion from '../components/faq/FaqAccordion.jsx'
 import { faqCategories } from '../data/faq.js'
-import '../styles/faq.css'
 
 export default function FaqPage() {
   const [categoryId, setCategoryId] = useState(faqCategories[0].id)

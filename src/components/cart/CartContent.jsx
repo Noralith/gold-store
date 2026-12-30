@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import useCountdown from '../../hooks/useCountdown.js'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import useDemoCart from '../../hooks/useDemoCart.js'
 import { money, number } from '../../data/cartPricing.js'
@@ -6,19 +7,23 @@ import { productDetail } from '../../data/productDetail.js'
 import { DEMO_VARIANT_LIMIT, setDemoCartQuantity, removeDemoCartLine, changeDemoCartVariant } from '../../services/demoCart.js'
 import CartIcon from './CartIcons.jsx'
 
+const PRICE_REFRESH_MS = 60_000
+
 function PriceRefresh({ onRefresh }) {
-  const [expiresAt,setExpiresAt] = useState(()=>Date.now()+60_000)
-  const [now,setNow] = useState(()=>Date.now())
-  useEffect(()=>{
-    const timer = setInterval(()=>setNow(Date.now()),1000)
-    return ()=>clearInterval(timer)
-  },[])
-  const seconds = Math.max(0,Math.ceil((expiresAt-now)/1000))
-  function refresh() { const time=Date.now();setNow(time);setExpiresAt(time+60_000);onRefresh() }
+  const [expiresAt, setExpiresAt] = useState(() => Date.now() + PRICE_REFRESH_MS)
+  const { seconds, time, setNow } = useCountdown(expiresAt)
+
+  function refresh() {
+    const now = Date.now()
+    setNow(now)
+    setExpiresAt(now + PRICE_REFRESH_MS)
+    onRefresh()
+  }
+
   return (
     <div className="gs-cart-rate">
       <button type="button" onClick={refresh} aria-label="بازخوانی قیمت‌های آزمایشی" title="بازخوانی قیمت‌های آزمایشی">
-        <CartIcon name="refresh"/><span dir="ltr">{String(Math.floor(seconds/60)).padStart(2,'0')}:{String(seconds%60).padStart(2,'0')}</span>
+        <CartIcon name="refresh"/><span dir="ltr">{time}</span>
       </button>
       <span>{seconds===0?'بازخوانی قیمت نمونه':'نرخ طلا: اطلاعات نمایشی'}</span>
     </div>

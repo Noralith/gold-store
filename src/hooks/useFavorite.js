@@ -3,7 +3,12 @@ import { getFavoriteSnapshot, parseFavorites, subscribeFavorites, toggleFavorite
 
 const empty = () => '[]'
 
-export default function useFavorite(id) {
+export function useFavoriteIds() {
   const snapshot = useSyncExternalStore(subscribeFavorites, getFavoriteSnapshot, empty)
-  return [parseFavorites(snapshot).includes(id), () => toggleFavorite(id)]
+  return parseFavorites(snapshot)
+}
+
+export default function useFavorite(id) {
+  const ids = useFavoriteIds()
+  return [ids.includes(id), () => toggleFavorite(id)]
 }

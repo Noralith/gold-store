@@ -1,23 +1,20 @@
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import useStoreSnapshot from './useStoreSnapshot.js'
+import { useEffect, useState } from 'react'
 import { addressStore, profileStore, notificationReadStore, readAddresses, readProfile, buildNotifications } from '../services/demoAccount.js'
 import { useDemoOrders } from './useDemoOrders.js'
-import { getFavoriteSnapshot, parseFavorites, subscribeFavorites } from '../services/demoFavorites.js'
+import { useFavoriteIds } from './useFavorite.js'
 import { reviewStore } from '../services/demoReviews.js'
 import { DEMO_PROFILE_ID } from '../services/profilePhoto.js'
 import { catalog } from '../data/shopCatalog.js'
 
-function useLocalSnapshot(store) {
-  return useSyncExternalStore(store.subscribe,store.snapshot,store.emptySnapshot)
-}
-export function useDemoProfile() { return readProfile(useLocalSnapshot(profileStore)) }
-export function useDemoAddresses() { return readAddresses(useLocalSnapshot(addressStore)) }
-const emptyFavorites = ()=>'[]'
+export function useDemoProfile() { return readProfile(useStoreSnapshot(profileStore)) }
+export function useDemoAddresses() { return readAddresses(useStoreSnapshot(addressStore)) }
 export function useDemoFavorites() {
-  const ids = parseFavorites(useSyncExternalStore(subscribeFavorites,getFavoriteSnapshot,emptyFavorites))
+  const ids = useFavoriteIds()
   return catalog.filter(item=>ids.includes(item.id))
 }
 export function useMyReviews() {
-  return reviewStore.read(useLocalSnapshot(reviewStore)).filter(item=>item?.authorId===DEMO_PROFILE_ID)
+  return reviewStore.read(useStoreSnapshot(reviewStore)).filter(item=>item?.authorId===DEMO_PROFILE_ID)
 }
 export function useAccountClock() {
   const [now,setNow]=useState(Date.now)
@@ -30,6 +27,6 @@ export function useAccountClock() {
 export function useDemoNotifications() {
   const orders=useDemoOrders()
   const now=useAccountClock()
-  const readIds=notificationReadStore.read(useLocalSnapshot(notificationReadStore))
+  const readIds=notificationReadStore.read(useStoreSnapshot(notificationReadStore))
   return buildNotifications(orders,now).map(item=>({...item,read:readIds.includes(item.id)}))
 }
